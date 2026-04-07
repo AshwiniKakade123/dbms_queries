@@ -1,0 +1,314 @@
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| constraints        |
+| ddlcommands        |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| student            |
+| sys                |
+| temp2              |
+| world              |
++--------------------+
+10 rows in set (0.01 sec)
+
+mysql> use ddlcommands
+Database changed
+mysql> show tables;
++-----------------------+
+| Tables_in_ddlcommands |
++-----------------------+
+| vehicle               |
++-----------------------+
+1 row in set (0.00 sec)
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| id         | int           | NO   | PRI | NULL    |       |
+| year       | smallint      | NO   |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | NO   |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
+| note       | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> alter table vehicle add model varchar(10) first;
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| model      | varchar(10)   | YES  |     | NULL    |       |
+| id         | int           | NO   | PRI | NULL    |       |
+| year       | smallint      | NO   |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | NO   |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
+| note       | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table vehicle change column note vehi_condition varchar(20) not null;
+
+mysql> desc vehicle;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| model          | varchar(10)   | YES  |     | NULL    |       |
+| id             | int           | NO   | PRI | NULL    |       |
+| year           | smallint      | NO   |     | NULL    |       |
+| make           | varchar(10)   | YES  |     | NULL    |       |
+| veh_color      | varchar(10)   | NO   |     | NULL    |       |
+| price          | decimal(10,2) | YES  |     | NULL    |       |
+| decription     | varchar(10)   | YES  |     | NULL    |       |
+| vehi_condition | varchar(20)   | NO   |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table vehicle change column id vehi_Id int;
+
+mysql> desc vehicle;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| model          | varchar(10)   | YES  |     | NULL    |       |
+| vehi_Id        | int           | NO   | PRI | NULL    |       |
+| year           | smallint      | NO   |     | NULL    |       |
+| make           | varchar(10)   | YES  |     | NULL    |       |
+| veh_color      | varchar(10)   | NO   |     | NULL    |       |
+| price          | decimal(10,2) | YES  |     | NULL    |       |
+| decription     | varchar(10)   | YES  |     | NULL    |       |
+| vehi_condition | varchar(20)   | NO   |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table vehicle drop column vehi_condition;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| model      | varchar(10)   | YES  |     | NULL    |       |
+| vehi_Id    | int           | NO   | PRI | NULL    |       |
+| year       | smallint      | NO   |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | NO   |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> alter table vehicle drop column decription;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc vehicle;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| model     | varchar(10)   | YES  |     | NULL    |       |
+| vehi_Id   | int           | NO   | PRI | NULL    |       |
+| year      | smallint      | NO   |     | NULL    |       |
+| make      | varchar(10)   | YES  |     | NULL    |       |
+| veh_color | varchar(10)   | NO   |     | NULL    |       |
+| price     | decimal(10,2) | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> alter table vehicle rename to cars;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc cars;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| model     | varchar(10)   | YES  |     | NULL    |       |
+| vehi_Id   | int           | NO   | PRI | NULL    |       |
+| year      | smallint      | NO   |     | NULL    |       |
+| make      | varchar(10)   | YES  |     | NULL    |       |
+| veh_color | varchar(10)   | NO   |     | NULL    |       |
+| price     | decimal(10,2) | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> rename table cars to vehicle;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc vehicle;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| model     | varchar(10)   | YES  |     | NULL    |       |
+| vehi_Id   | int           | NO   | PRI | NULL    |       |
+| year      | smallint      | NO   |     | NULL    |       |
+| make      | varchar(10)   | YES  |     | NULL    |       |
+| veh_color | varchar(10)   | NO   |     | NULL    |       |
+| price     | decimal(10,2) | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+
+*************************Copy Data (Clone)*************************************
+
+
+mysql> create table copydemo_emp(emp_id int, Emp_gender enum('m', 'f', 'o'), Emp_city varchar(10), DOB date);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> create table copydemo_person(p_id int, p_gender enum('m', 'f', 'o'), p_city varchar(10), p_DOB date);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into copydemo_emp values(1, 'f', 'pune', '2004-06-06');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into copydemo_person values(100, 'm', 'satara', '2005-06-06');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from copydemo_emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      1 | f          | pune     | 2004-06-06 |
++--------+------------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> select * from copydemo_person;
++------+----------+--------+------------+
+| p_id | p_gender | p_city | p_DOB      |
++------+----------+--------+------------+
+|  100 | m        | satara | 2005-06-06 |
++------+----------+--------+------------+
+1 row in set (0.00 sec)
+
+mysql> insert into copydemo_person values(101, 'f', 'faltan', '2005-06-07');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into copydemo_emp values(2, 'm', 'akurdi', '2004-06-08');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from copydemo_emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      1 | f          | pune     | 2004-06-06 |
+|      2 | m          | akurdi   | 2004-06-08 |
++--------+------------+----------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from copydemo_person;
++------+----------+--------+------------+
+| p_id | p_gender | p_city | p_DOB      |
++------+----------+--------+------------+
+|  100 | m        | satara | 2005-06-06 |
+|  101 | f        | faltan | 2005-06-07 |
++------+----------+--------+------------+
+
+mysql> insert into copydemo_person(p_id, p_gender, p_city, p_DOB) select emp_id, Emp_gender, Emp_city, DOB from copydemo_emp;
+
+mysql> select * from copydemo_person;
++------+----------+--------+------------+
+| p_id | p_gender | p_city | p_DOB      |
++------+----------+--------+------------+
+|  100 | m        | satara | 2005-06-06 |
+|  101 | f        | faltan | 2005-06-07 |
+|    1 | f        | pune   | 2004-06-06 |
+|    2 | m        | akurdi | 2004-06-08 |
++------+----------+--------+------------+
+4 rows in set (0.00 sec)
+
+
+
+*********************DML Commands****************************	
+
+
+mysql> create database DMLCommands;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use DMLCommands;
+Database changed
+mysql> create table emp(emp_id int, Emp_gender enum('m', 'f', 'o'), Emp_city varchar(10), DOB date);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into emp values(2, 'm', 'akurdi', '2004-06-08');
+Query OK, 1 row affected (0.02 sec)
+
+
+mysql> insert into emp values(1, 'f', 'pune', '2004-06-06');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      2 | m          | akurdi   | 2004-06-08 |
+|      1 | f          | pune     | 2004-06-06 |
++--------+------------+----------+------------+
+2 rows in set (0.00 sec)
+
+mysql> insert into emp values(3, 'm', 'satara', '2004-06-05'),(4, 'f', 'Loni', '2003-06-05');
+Query OK, 2 rows affected (0.02 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      2 | m          | akurdi   | 2004-06-08 |
+|      1 | f          | pune     | 2004-06-06 |
+|      3 | m          | satara   | 2004-06-05 |
+|      4 | f          | Loni     | 2003-06-05 |
++--------+------------+----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> delete from emp where emp_id = 1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      2 | m          | akurdi   | 2004-06-08 |
+|      3 | m          | satara   | 2004-06-05 |
+|      4 | f          | Loni     | 2003-06-05 |
++--------+------------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> insert into emp(emp_id, DOB) values(5, '2004-06-06');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      2 | m          | akurdi   | 2004-06-08 |
+|      3 | m          | satara   | 2004-06-05 |
+|      4 | f          | Loni     | 2003-06-05 |
+|      5 | NULL       | NULL     | 2004-06-06 |
++--------+------------+----------+------------+
+4 rows in set (0.00 sec)
+
+m
+mysql> update emp set Emp_city = 'Nashik', Emp_gender = 'f'  where emp_id = 5;
+
+mysql> select * from emp;
++--------+------------+----------+------------+
+| emp_id | Emp_gender | Emp_city | DOB        |
++--------+------------+----------+------------+
+|      2 | m          | akurdi   | 2004-06-08 |
+|      3 | m          | satara   | 2004-06-05 |
+|      4 | f          | Loni     | 2003-06-05 |
+|      5 | f          | Nashik   | 2004-06-06 |
++--------+------------+----------+------------+
+4 rows in set (0.00 sec)
+
+mysql>

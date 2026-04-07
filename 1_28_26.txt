@@ -1,0 +1,221 @@
+mysql> use tcl
+Database changed
+mysql> select * from demotcl$
+    -> delimeter $
+    -> select * from demotcl$
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '$
+select * from demotcl$' at line 2
+mysql> delimiter $
+mysql> select * from demotcl$
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> delimeter //
+    -> delimiter $
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'delimeter //
+delimiter' at line 1
+mysql> delimiter //
+mysql> select * from demotcl//
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> delimiter #
+mysql> select * from demotcl#
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> delimiter //
+mysql> delimiter ;
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> create procedure add_two_num(in num1 int, in num2 int, out result int)
+    -> begin
+    -> set result = num1 + num2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 3
+mysql> delimiter //
+mysql> create procedure add_two_num(in num1 int, in num2 int, out result int)
+    -> begin
+    -> set result = num1 + num2;
+    -> end//
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> call add_two_num(100, 200, @result)//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select @result//
++---------+
+| @result |
++---------+
+|     300 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> call add_two_num(10, 20, @result)//
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select @result//
++---------+
+| @result |
++---------+
+|      30 |
++---------+
+ row in set (0.00 sec)
+
+mysql> create procedure area_of_circle(in radius int, out result decimal(10,2))
+    -> begin
+    -> set result = 3.14 * radius * radius;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> call area_of_circle(10,@result)//
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select @result//
++---------+
+| @result |
++---------+
+|  314.00 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> call area_of_circle(5,@result)//
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select @result//
++---------+
+| @result |
++---------+
+|   78.50 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> create procedure sub_two_num(in num1 int, in num2 int, out result int)
+    -> begin
+    -> set result = num1 - num2;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> call sub_two_num(100, 20, @result)//
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select @result//
++---------+
+| @result |
++---------+
+|      80 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> show procedure status where db ='tcl';
+    -> //
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db   | Name           | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| tcl  | add_two_num    | PROCEDURE | root@localhost | 2026-02-13 22:39:55 | 2026-02-13 22:39:55 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
+| tcl  | area_of_circle | PROCEDURE | root@localhost | 2026-02-13 22:48:58 | 2026-02-13 22:48:58 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
+| tcl  | sub_two_num    | PROCEDURE | root@localhost | 2026-02-13 22:51:50 | 2026-02-13 22:51:50 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+3 rows in set (0.06 sec)
+
+mysql> drop procedure sub_two_num//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> show procedure status where db ='tcl'//
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db   | Name           | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| tcl  | add_two_num    | PROCEDURE | root@localhost | 2026-02-13 22:39:55 | 2026-02-13 22:39:55 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
+| tcl  | area_of_circle | PROCEDURE | root@localhost | 2026-02-13 22:48:58 | 2026-02-13 22:48:58 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++------+----------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> create procedure mul_two_num()
+    -> begin
+    -> declare num1 int default 0;
+    -> declare num2 int default 0;
+    -> declare result int default 1;
+    -> set num1 = 30;
+    -> set num2 = 40;
+    -> set result = num1 * num2;
+    -> select result;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> call mul_two_num()//
++--------+
+| result |
++--------+
+|   1200 |
++--------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> use classicmodels//
+Database changed
+mysql> select count(*) from orders//
++----------+
+| count(*) |
++----------+
+|      326 |
++----------+
+1 row in set (0.07 sec)
+
+mysql> create procedure GetAllOrders()
+    -> begin
+    -> declare totalcount int default 0;
+    -> select count(*) into totalcount from orders;
+    -> select totalcount;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> call getallorders()//
++------------+
+| totalcount |
++------------+
+|        326 |
++------------+
+1 row in set (0.02 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>

@@ -1,0 +1,171 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| constraints        |
+| ddlcommands        |
+| dmlcommands        |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice           |
+| sakila             |
+| student            |
+| sys                |
+| temp2              |
+| world              |
++--------------------+
+12 rows in set (0.02 sec)
+
+mysql> source C:/DataBaseSample/mysqlsampledatabase/mysqlsampledatabase.sql
+Query OK, 1 row affected (0.03 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected, 1 warning (0.04 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected (0.05 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+Query OK, 110 rows affected (0.01 sec)
+Records: 110  Duplicates: 0  Warnings: 0
+
+Query OK, 7 rows affected (0.00 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+Query OK, 23 rows affected (0.00 sec)
+Records: 23  Duplicates: 0  Warnings: 0
+
+Query OK, 122 rows affected (0.01 sec)
+Records: 122  Duplicates: 0  Warnings: 0
+
+Query OK, 326 rows affected (0.01 sec)
+Records: 326  Duplicates: 0  Warnings: 0
+
+Query OK, 273 rows affected (0.00 sec)
+Records: 273  Duplicates: 0  Warnings: 0
+
+Query OK, 2996 rows affected (0.05 sec)
+Records: 2996  Duplicates: 0  Warnings: 0
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| classicmodels      |
+| constraints        |
+| ddlcommands        |
+| dmlcommands        |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice           |
+| sakila             |
+| student            |
+| sys                |
+| temp2              |
+| world              |
++--------------------+
+13 rows in set (0.00 sec)
+
+mysql> show tables;
++-------------------------+
+| Tables_in_classicmodels |
++-------------------------+
+| customers               |
+| employees               |
+| offices                 |
+| orderdetails            |
+| orders                  |
+| payments                |
+| productlines            |
+| products                |
++-------------------------+
+8 rows in set (0.03 sec)
+
+mysql> select now();
++---------------------+
+| now()               |
++---------------------+
+| 2026-01-19 12:52:24 |
++---------------------+
+1 row in set (0.02 sec)
+
+mysql> select now() as currentdatetime;
++---------------------+
+| currentdatetime     |
++---------------------+
+| 2026-01-19 12:53:02 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select now() 'current date time';
++---------------------+
+| current date time   |
++---------------------+
+| 2026-01-19 12:53:51 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> set @var1 = 10;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select @var1;
++-------+
+| @var1 |
++-------+
+|    10 |
++-------+
+1 row in set (0.00 sec)
+
+mysql> select concat('Ashu Kakade');
++-----------------------+
+| concat('Ashu Kakade') |
++-----------------------+
+| Ashu Kakade           |
++-----------------------+
+1 row in set (0.02 sec)
+mysql> select 1 or 1, 1 or 0, 0 or 1, 0 or 0;
++--------+--------+--------+--------+
+| 1 or 1 | 1 or 0 | 0 or 1 | 0 or 0 |
++--------+--------+--------+--------+
+|      1 |      1 |      1 |      0 |
++--------+--------+--------+--------+
+1 row in set (0.00 sec)
+
+mysql> select 1 and 1, 1 and 0, 0 and 1, 0 and 0;
++---------+---------+---------+---------+
+| 1 and 1 | 1 and 0 | 0 and 1 | 0 and 0 |
++---------+---------+---------+---------+
+|       1 |       0 |       0 |       0 |
++---------+---------+---------+---------+
+1 row in set (0.00 sec)

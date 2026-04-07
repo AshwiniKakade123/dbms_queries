@@ -1,0 +1,143 @@
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| classicmodels      |
+| constraints        |
+| ddlcommands        |
+| dmlcommands        |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice           |
+| sakila             |
+| student            |
+| sys                |
+| temp2              |
+| world              |
++--------------------+
+13 rows in set (0.02 sec)
+
+mysql> create database sample;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use sample;
+Database changed
+mysql> create table members(mem_id int primary key auto_increment, name varchar(20));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> create table commitees(con_id int primary key auto_increment, name varchar(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into members(name) values('ram'), ('sham'), ('karan'), ('ashwini'), ('vaibhavi');
+Query OK, 5 rows affected (0.03 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from members;
++--------+----------+
+| mem_id | name     |
++--------+----------+
+|      1 | ram      |
+|      2 | sham     |
+|      3 | karan    |
+|      4 | ashwini  |
+|      5 | vaibhavi |
++--------+----------+
+5 rows in set (0.00 sec)
+
+mysql> insert into commitees(name) values('ram'), ('bappa'), ('karan'), ('ashwini'), ('krishna');
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from commitees;
++--------+---------+
+| con_id | name    |
++--------+---------+
+|      1 | ram     |
+|      2 | bappa   |
+|      3 | karan   |
+|      4 | ashwini |
+|      5 | krishna |
++--------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select mem_id, name, con_id from members right join commitees using(name);
++--------+---------+--------+
+| mem_id | name    | con_id |
++--------+---------+--------+
+|      1 | ram     |      1 |
+|   NULL | bappa   |      2 |
+|      3 | karan   |      3 |
+|      4 | ashwini |      4 |
+|   NULL | krishna |      5 |
++--------+---------+--------+
+5 rows in set (0.02 sec)
+
+mysql> select mem_id, name, con_id from members left join commitees using(name);
++--------+----------+--------+
+| mem_id | name     | con_id |
++--------+----------+--------+
+|      1 | ram      |      1 |
+|      2 | sham     |   NULL |
+|      3 | karan    |      3 |
+|      4 | ashwini  |      4 |
+|      5 | vaibhavi |   NULL |
++--------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select mem_id, name, con_id from members left join commitees using(name) union  select mem_id, name, con_id from members right join commitees using(name);
++--------+----------+--------+
+| mem_id | name     | con_id |
++--------+----------+--------+
+|      1 | ram      |      1 |
+|      2 | sham     |   NULL |
+|      3 | karan    |      3 |
+|      4 | ashwini  |      4 |
+|      5 | vaibhavi |   NULL |
+|   NULL | bappa    |      2 |
+|   NULL | krishna  |      5 |
++--------+----------+--------+
+7 rows in set (0.01 sec)
+
+mysql> use classicmodels;
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_classicmodels |
++-------------------------+
+| customers               |
+| employees               |
+| offices                 |
+| orderdetails            |
+| orders                  |
+| payments                |
+| productlines            |
+| products                |
++-------------------------+
+8 rows in set (0.01 sec)
+
+mysql> desc customaes;
+ERROR 1146 (42S02): Table 'classicmodels.customaes' doesn't exist
+mysql> desc customers;
++------------------------+---------------+------+-----+---------+-------+
+| Field                  | Type          | Null | Key | Default | Extra |
++------------------------+---------------+------+-----+---------+-------+
+| customerNumber         | int           | NO   | PRI | NULL    |       |
+| customerName           | varchar(50)   | NO   |     | NULL    |       |
+| contactLastName        | varchar(50)   | NO   |     | NULL    |       |
+| contactFirstName       | varchar(50)   | NO   |     | NULL    |       |
+| phone                  | varchar(50)   | NO   |     | NULL    |       |
+| addressLine1           | varchar(50)   | NO   |     | NULL    |       |
+| addressLine2           | varchar(50)   | YES  |     | NULL    |       |
+| city                   | varchar(50)   | NO   |     | NULL    |       |
+| state                  | varchar(50)   | YES  |     | NULL    |       |
+| postalCode             | varchar(15)   | YES  |     | NULL    |       |
+| country                | varchar(50)   | NO   |     | NULL    |       |
+| salesRepEmployeeNumber | int           | YES  | MUL | NULL    |       |
+| creditLimit            | decimal(10,2) | YES  |     | NULL    |       |
++------------------------+---------------+------+-----+---------+-------+
+13 rows in set (0.02 sec)
+
+mysql> select c.customernumber, customername, ordernumber, status from customers c inner join orders o on c.customernumber = o.customernumber where ordernumber is null;
+Empty set (0.00 sec)

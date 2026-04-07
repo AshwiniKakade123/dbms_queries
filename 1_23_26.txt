@@ -1,0 +1,560 @@
+mysql> use classicmodels;
+Database changed
+mysql> desc products;
++--------------------+---------------+------+-----+---------+-------+
+| Field              | Type          | Null | Key | Default | Extra |
++--------------------+---------------+------+-----+---------+-------+
+| productCode        | varchar(15)   | NO   | PRI | NULL    |       |
+| productName        | varchar(70)   | NO   |     | NULL    |       |
+| productLine        | varchar(50)   | NO   | MUL | NULL    |       |
+| productScale       | varchar(10)   | NO   |     | NULL    |       |
+| productVendor      | varchar(50)   | NO   |     | NULL    |       |
+| productDescription | text          | NO   |     | NULL    |       |
+| quantityInStock    | smallint      | NO   |     | NULL    |       |
+| buyPrice           | decimal(10,2) | NO   |     | NULL    |       |
+| MSRP               | decimal(10,2) | NO   |     | NULL    |       |
++--------------------+---------------+------+-----+---------+-------+
+9 rows in set (0.01 sec)
+
+mysql> select max(buypeice) from products;
+ERROR 1054 (42S22): Unknown column 'buypeice' in 'field list'
+mysql> select max(buyprice) from products;
++---------------+
+| max(buyprice) |
++---------------+
+|        103.42 |
++---------------+
+1 row in set (0.01 sec)
+
+mysql> select min(buyprice) from products;
++---------------+
+| min(buyprice) |
++---------------+
+|         15.91 |
++---------------+
+1 row in set (0.02 sec)
+
+mysql> select sum(buyprice) from products;
++---------------+
+| sum(buyprice) |
++---------------+
+|       5983.47 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select buyprice from products;
++----------+
+| buyprice |
++----------+
+|    48.81 |
+|    98.58 |
+|    68.99 |
+|    91.02 |
+|    85.68 |
+|   103.42 |
+|    95.34 |
+|    95.59 |
+|    77.90 |
+|    66.27 |
+|    89.14 |
+|    75.16 |
+|    83.05 |
+|    31.92 |
+|    55.70 |
+|    58.73 |
+|    58.33 |
+|    83.51 |
+|    60.62 |
+|    24.26 |
+|    65.96 |
+|    77.27 |
+|    86.70 |
+|    53.90 |
+|    93.89 |
+|   101.51 |
+|    33.30 |
+|    74.86 |
+|    58.48 |
+|    24.92 |
+|    49.00 |
+|    24.23 |
+|    72.56 |
+|    56.76 |
+|    60.78 |
+|    34.35 |
+|    51.61 |
+|    60.74 |
+|    68.30 |
+|    77.90 |
+|    57.01 |
+|    67.56 |
+|    49.05 |
+|    57.54 |
+|    73.49 |
+|    62.16 |
+|    32.95 |
+|    64.58 |
+|    91.92 |
+|    43.26 |
+|    52.66 |
+|    84.76 |
+|    23.14 |
+|    69.93 |
+|    34.21 |
+|    49.24 |
+|    32.37 |
+|    60.86 |
+|    29.18 |
+|    66.74 |
+|    22.57 |
+|    37.32 |
+|    82.34 |
+|    20.61 |
+|    61.34 |
+|    47.10 |
+|    47.25 |
+|    15.91 |
+|    34.25 |
+|    72.82 |
+|    16.24 |
+|    46.91 |
+|    50.51 |
+|    38.58 |
+|    26.30 |
+|    62.11 |
+|    48.64 |
+|    98.30 |
+|    29.34 |
+|    21.75 |
+|    69.78 |
+|    57.46 |
+|    36.23 |
+|    32.33 |
+|    53.93 |
+|    66.92 |
+|    24.14 |
+|    25.98 |
+|    26.72 |
+|    33.61 |
+|    33.02 |
+|    56.13 |
+|    27.06 |
+|    68.29 |
+|    37.49 |
+|    34.17 |
+|    34.00 |
+|    51.15 |
+|    43.30 |
+|    39.83 |
+|    68.80 |
+|    33.97 |
+|    46.53 |
+|    59.33 |
+|    54.40 |
+|    51.09 |
+|    53.63 |
+|    36.27 |
+|    32.77 |
+|    33.30 |
++----------+
+110 rows in set (0.00 sec)
+
+mysql> select avg(buyprice) from products;
++---------------+
+| avg(buyprice) |
++---------------+
+|     54.395182 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select count(buyprice) from products;
++-----------------+
+| count(buyprice) |
++-----------------+
+|             110 |
++-----------------+
+1 row in set (0.02 sec)
+
+mysql> select count(*) from products;
++----------+
+| count(*) |
++----------+
+|      110 |
++----------+
+1 row in set (0.02 sec)
+
+mysql> select productname from products;
++---------------------------------------------+
+| productname                                 |
++---------------------------------------------+
+| 1969 Harley Davidson Ultimate Chopper       |
+| 1952 Alpine Renault 1300                    |
+| 1996 Moto Guzzi 1100i                       |
+| 2003 Harley-Davidson Eagle Drag Bike        |
+| 1972 Alfa Romeo GTA                         |
+| 1962 LanciaA Delta 16V                      |
+| 1968 Ford Mustang                           |
+| 2001 Ferrari Enzo                           |
+| 1958 Setra Bus                              |
+| 2002 Suzuki XREO                            |
+| 1969 Corvair Monza                          |
+| 1968 Dodge Charger                          |
+| 1969 Ford Falcon                            |
+| 1970 Plymouth Hemi Cuda                     |
+| 1957 Chevy Pickup                           |
+| 1969 Dodge Charger                          |
+| 1940 Ford Pickup Truck                      |
+| 1993 Mazda RX-7                             |
+| 1937 Lincoln Berline                        |
+| 1936 Mercedes-Benz 500K Special Roadster    |
+| 1965 Aston Martin DB5                       |
+| 1980s Black Hawk Helicopter                 |
+| 1917 Grand Touring Sedan                    |
+| 1948 Porsche 356-A Roadster                 |
+| 1995 Honda Civic                            |
+| 1998 Chrysler Plymouth Prowler              |
+| 1911 Ford Town Car                          |
+| 1964 Mercedes Tour Bus                      |
+| 1932 Model A Ford J-Coupe                   |
+| 1926 Ford Fire Engine                       |
+| P-51-D Mustang                              |
+| 1936 Harley Davidson El Knucklehead         |
+| 1928 Mercedes-Benz SSK                      |
+| 1999 Indy 500 Monte Carlo SS                |
+| 1913 Ford Model T Speedster                 |
+| 1934 Ford V8 Coupe                          |
+| 1999 Yamaha Speed Boat                      |
+| 18th Century Vintage Horse Carriage         |
+| 1903 Ford Model A                           |
+| 1992 Ferrari 360 Spider red                 |
+| 1985 Toyota Supra                           |
+| Collectable Wooden Train                    |
+| 1969 Dodge Super Bee                        |
+| 1917 Maxwell Touring Car                    |
+| 1976 Ford Gran Torino                       |
+| 1948 Porsche Type 356 Roadster              |
+| 1957 Vespa GS150                            |
+| 1941 Chevrolet Special Deluxe Cabriolet     |
+| 1970 Triumph Spitfire                       |
+| 1932 Alfa Romeo 8C2300 Spider Sport         |
+| 1904 Buick Runabout                         |
+| 1940s Ford truck                            |
+| 1939 Cadillac Limousine                     |
+| 1957 Corvette Convertible                   |
+| 1957 Ford Thunderbird                       |
+| 1970 Chevy Chevelle SS 454                  |
+| 1970 Dodge Coronet                          |
+| 1997 BMW R 1100 S                           |
+| 1966 Shelby Cobra 427 S/C                   |
+| 1928 British Royal Navy Airplane            |
+| 1939 Chevrolet Deluxe Coupe                 |
+| 1960 BSA Gold Star DBD34                    |
+| 18th century schooner                       |
+| 1938 Cadillac V-16 Presidential Limousine   |
+| 1962 Volkswagen Microbus                    |
+| 1982 Ducati 900 Monster                     |
+| 1949 Jaguar XK 120                          |
+| 1958 Chevy Corvette Limited Edition         |
+| 1900s Vintage Bi-Plane                      |
+| 1952 Citroen-15CV                           |
+| 1982 Lamborghini Diablo                     |
+| 1912 Ford Model T Delivery Wagon            |
+| 1969 Chevrolet Camaro Z28                   |
+| 1971 Alpine Renault 1600s                   |
+| 1937 Horch 930V Limousine                   |
+| 2002 Chevy Corvette                         |
+| 1940 Ford Delivery Sedan                    |
+| 1956 Porsche 356A Coupe                     |
+| Corsair F4U ( Bird Cage)                    |
+| 1936 Mercedes Benz 500k Roadster            |
+| 1992 Porsche Cayenne Turbo Silver           |
+| 1936 Chrysler Airflow                       |
+| 1900s Vintage Tri-Plane                     |
+| 1961 Chevrolet Impala                       |
+| 1980’s GM Manhattan Express                 |
+| 1997 BMW F650 ST                            |
+| 1982 Ducati 996 R                           |
+| 1954 Greyhound Scenicruiser                 |
+| 1950's Chicago Surface Lines Streetcar      |
+| 1996 Peterbilt 379 Stake Bed with Outrigger |
+| 1928 Ford Phaeton Deluxe                    |
+| 1974 Ducati 350 Mk3 Desmo                   |
+| 1930 Buick Marquette Phaeton                |
+| Diamond T620 Semi-Skirted Tanker            |
+| 1962 City of Detroit Streetcar              |
+| 2002 Yamaha YZR M1                          |
+| The Schooner Bluenose                       |
+| American Airlines: B767-300                 |
+| The Mayflower                               |
+| HMS Bounty                                  |
+| America West Airlines B757-200              |
+| The USS Constitution Ship                   |
+| 1982 Camaro Z28                             |
+| ATA: B757-300                               |
+| F/A 18 Hornet 1/72                          |
+| The Titanic                                 |
+| The Queen Mary                              |
+| American Airlines: MD-11S                   |
+| Boeing X-32A JSF                            |
+| Pont Yacht                                  |
++---------------------------------------------+
+110 rows in set (0.00 sec)
+
+mysql> select productname, productcode, max(buyprice) from products group by productname;
+ERROR 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'classicmodels.products.productCode' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select productname, productcode, max(buyprice) from products group by productname, productcode;
++---------------------------------------------+-------------+---------------+
+| productname                                 | productcode | max(buyprice) |
++---------------------------------------------+-------------+---------------+
+| 1969 Harley Davidson Ultimate Chopper       | S10_1678    |         48.81 |
+| 1952 Alpine Renault 1300                    | S10_1949    |         98.58 |
+| 1996 Moto Guzzi 1100i                       | S10_2016    |         68.99 |
+| 2003 Harley-Davidson Eagle Drag Bike        | S10_4698    |         91.02 |
+| 1972 Alfa Romeo GTA                         | S10_4757    |         85.68 |
+| 1962 LanciaA Delta 16V                      | S10_4962    |        103.42 |
+| 1968 Ford Mustang                           | S12_1099    |         95.34 |
+| 2001 Ferrari Enzo                           | S12_1108    |         95.59 |
+| 1958 Setra Bus                              | S12_1666    |         77.90 |
+| 2002 Suzuki XREO                            | S12_2823    |         66.27 |
+| 1969 Corvair Monza                          | S12_3148    |         89.14 |
+| 1968 Dodge Charger                          | S12_3380    |         75.16 |
+| 1969 Ford Falcon                            | S12_3891    |         83.05 |
+| 1970 Plymouth Hemi Cuda                     | S12_3990    |         31.92 |
+| 1957 Chevy Pickup                           | S12_4473    |         55.70 |
+| 1969 Dodge Charger                          | S12_4675    |         58.73 |
+| 1940 Ford Pickup Truck                      | S18_1097    |         58.33 |
+| 1993 Mazda RX-7                             | S18_1129    |         83.51 |
+| 1937 Lincoln Berline                        | S18_1342    |         60.62 |
+| 1936 Mercedes-Benz 500K Special Roadster    | S18_1367    |         24.26 |
+| 1965 Aston Martin DB5                       | S18_1589    |         65.96 |
+| 1980s Black Hawk Helicopter                 | S18_1662    |         77.27 |
+| 1917 Grand Touring Sedan                    | S18_1749    |         86.70 |
+| 1948 Porsche 356-A Roadster                 | S18_1889    |         53.90 |
+| 1995 Honda Civic                            | S18_1984    |         93.89 |
+| 1998 Chrysler Plymouth Prowler              | S18_2238    |        101.51 |
+| 1911 Ford Town Car                          | S18_2248    |         33.30 |
+| 1964 Mercedes Tour Bus                      | S18_2319    |         74.86 |
+| 1932 Model A Ford J-Coupe                   | S18_2325    |         58.48 |
+| 1926 Ford Fire Engine                       | S18_2432    |         24.92 |
+| P-51-D Mustang                              | S18_2581    |         49.00 |
+| 1936 Harley Davidson El Knucklehead         | S18_2625    |         24.23 |
+| 1928 Mercedes-Benz SSK                      | S18_2795    |         72.56 |
+| 1999 Indy 500 Monte Carlo SS                | S18_2870    |         56.76 |
+| 1913 Ford Model T Speedster                 | S18_2949    |         60.78 |
+| 1934 Ford V8 Coupe                          | S18_2957    |         34.35 |
+| 1999 Yamaha Speed Boat                      | S18_3029    |         51.61 |
+| 18th Century Vintage Horse Carriage         | S18_3136    |         60.74 |
+| 1903 Ford Model A                           | S18_3140    |         68.30 |
+| 1992 Ferrari 360 Spider red                 | S18_3232    |         77.90 |
+| 1985 Toyota Supra                           | S18_3233    |         57.01 |
+| Collectable Wooden Train                    | S18_3259    |         67.56 |
+| 1969 Dodge Super Bee                        | S18_3278    |         49.05 |
+| 1917 Maxwell Touring Car                    | S18_3320    |         57.54 |
+| 1976 Ford Gran Torino                       | S18_3482    |         73.49 |
+| 1948 Porsche Type 356 Roadster              | S18_3685    |         62.16 |
+| 1957 Vespa GS150                            | S18_3782    |         32.95 |
+| 1941 Chevrolet Special Deluxe Cabriolet     | S18_3856    |         64.58 |
+| 1970 Triumph Spitfire                       | S18_4027    |         91.92 |
+| 1932 Alfa Romeo 8C2300 Spider Sport         | S18_4409    |         43.26 |
+| 1904 Buick Runabout                         | S18_4522    |         52.66 |
+| 1940s Ford truck                            | S18_4600    |         84.76 |
+| 1939 Cadillac Limousine                     | S18_4668    |         23.14 |
+| 1957 Corvette Convertible                   | S18_4721    |         69.93 |
+| 1957 Ford Thunderbird                       | S18_4933    |         34.21 |
+| 1970 Chevy Chevelle SS 454                  | S24_1046    |         49.24 |
+| 1970 Dodge Coronet                          | S24_1444    |         32.37 |
+| 1997 BMW R 1100 S                           | S24_1578    |         60.86 |
+| 1966 Shelby Cobra 427 S/C                   | S24_1628    |         29.18 |
+| 1928 British Royal Navy Airplane            | S24_1785    |         66.74 |
+| 1939 Chevrolet Deluxe Coupe                 | S24_1937    |         22.57 |
+| 1960 BSA Gold Star DBD34                    | S24_2000    |         37.32 |
+| 18th century schooner                       | S24_2011    |         82.34 |
+| 1938 Cadillac V-16 Presidential Limousine   | S24_2022    |         20.61 |
+| 1962 Volkswagen Microbus                    | S24_2300    |         61.34 |
+| 1982 Ducati 900 Monster                     | S24_2360    |         47.10 |
+| 1949 Jaguar XK 120                          | S24_2766    |         47.25 |
+| 1958 Chevy Corvette Limited Edition         | S24_2840    |         15.91 |
+| 1900s Vintage Bi-Plane                      | S24_2841    |         34.25 |
+| 1952 Citroen-15CV                           | S24_2887    |         72.82 |
+| 1982 Lamborghini Diablo                     | S24_2972    |         16.24 |
+| 1912 Ford Model T Delivery Wagon            | S24_3151    |         46.91 |
+| 1969 Chevrolet Camaro Z28                   | S24_3191    |         50.51 |
+| 1971 Alpine Renault 1600s                   | S24_3371    |         38.58 |
+| 1937 Horch 930V Limousine                   | S24_3420    |         26.30 |
+| 2002 Chevy Corvette                         | S24_3432    |         62.11 |
+| 1940 Ford Delivery Sedan                    | S24_3816    |         48.64 |
+| 1956 Porsche 356A Coupe                     | S24_3856    |         98.30 |
+| Corsair F4U ( Bird Cage)                    | S24_3949    |         29.34 |
+| 1936 Mercedes Benz 500k Roadster            | S24_3969    |         21.75 |
+| 1992 Porsche Cayenne Turbo Silver           | S24_4048    |         69.78 |
+| 1936 Chrysler Airflow                       | S24_4258    |         57.46 |
+| 1900s Vintage Tri-Plane                     | S24_4278    |         36.23 |
+| 1961 Chevrolet Impala                       | S24_4620    |         32.33 |
+| 1980’s GM Manhattan Express                 | S32_1268    |         53.93 |
+| 1997 BMW F650 ST                            | S32_1374    |         66.92 |
+| 1982 Ducati 996 R                           | S32_2206    |         24.14 |
+| 1954 Greyhound Scenicruiser                 | S32_2509    |         25.98 |
+| 1950's Chicago Surface Lines Streetcar      | S32_3207    |         26.72 |
+| 1996 Peterbilt 379 Stake Bed with Outrigger | S32_3522    |         33.61 |
+| 1928 Ford Phaeton Deluxe                    | S32_4289    |         33.02 |
+| 1974 Ducati 350 Mk3 Desmo                   | S32_4485    |         56.13 |
+| 1930 Buick Marquette Phaeton                | S50_1341    |         27.06 |
+| Diamond T620 Semi-Skirted Tanker            | S50_1392    |         68.29 |
+| 1962 City of Detroit Streetcar              | S50_1514    |         37.49 |
+| 2002 Yamaha YZR M1                          | S50_4713    |         34.17 |
+| The Schooner Bluenose                       | S700_1138   |         34.00 |
+| American Airlines: B767-300                 | S700_1691   |         51.15 |
+| The Mayflower                               | S700_1938   |         43.30 |
+| HMS Bounty                                  | S700_2047   |         39.83 |
+| America West Airlines B757-200              | S700_2466   |         68.80 |
+| The USS Constitution Ship                   | S700_2610   |         33.97 |
+| 1982 Camaro Z28                             | S700_2824   |         46.53 |
+| ATA: B757-300                               | S700_2834   |         59.33 |
+| F/A 18 Hornet 1/72                          | S700_3167   |         54.40 |
+| The Titanic                                 | S700_3505   |         51.09 |
+| The Queen Mary                              | S700_3962   |         53.63 |
+| American Airlines: MD-11S                   | S700_4002   |         36.27 |
+| Boeing X-32A JSF                            | S72_1253    |         32.77 |
+| Pont Yacht                                  | S72_3212    |         33.30 |
++---------------------------------------------+-------------+---------------+
+110 rows in set (0.02 sec)
+
+mysql> select productline, avg(buyprice) from products group by productline;
++------------------+---------------+
+| productline      | avg(buyprice) |
++------------------+---------------+
+| Classic Cars     |     64.446316 |
+| Motorcycles      |     50.685385 |
+| Planes           |     49.629167 |
+| Ships            |     47.007778 |
+| Trains           |     43.923333 |
+| Trucks and Buses |     56.329091 |
+| Vintage Cars     |     46.066250 |
++------------------+---------------+
+7 rows in set (0.02 sec)
+
+
+mysql> select count(productline) from products;
++--------------------+
+| count(productline) |
++--------------------+
+|                110 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(productline) from products where productline = 'classic cars';
++--------------------+
+| count(productline) |
++--------------------+
+|                 38 |
++--------------------+
+1 row in set (0.02 sec)
+
+mysql> select count(productline) from products where productline = 'trains';
++--------------------+
+| count(productline) |
++--------------------+
+|                  3 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> select productline, count(productline) productcount from products group by productline;
++------------------+--------------+
+| productline      | productcount |
++------------------+--------------+
+| Classic Cars     |           38 |
+| Motorcycles      |           13 |
+| Planes           |           12 |
+| Ships            |            9 |
+| Trains           |            3 |
+| Trucks and Buses |           11 |
+| Vintage Cars     |           24 |
++------------------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select productcode, quantityordered * priceach from orderdetails;
+ERROR 1054 (42S22): Unknown column 'priceach' in 'field list'
+mysql> select productcode, quantityordered * priceeach from orderdetails;
+
+mysql> select productcode, sum(quantityordered * priceeach) from orderdetails group by productcode;
+
+mysql> select productcode, count(productcode) productcode from products group by productcode;
+
+mysql> select status, count(status) from orders group by status;
++------------+---------------+
+| status     | count(status) |
++------------+---------------+
+| Shipped    |           303 |
+| Resolved   |             4 |
+| Cancelled  |             6 |
+| On Hold    |             4 |
+| Disputed   |             3 |
+| In Process |             6 |
++------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> select ordernumber, sum(priceeach) total from orders inner join orderdetails using(ordernumber) group by ordernumber;
+
+ ysql> select ordernumber, sum(priceeach) total from orders inner join orderdetails using(ordernumber) group by ordernumber having total > 1500;
++-------------+---------+
+| ordernumber | total   |
++-------------+---------+
+|       10103 | 1520.37 |
+|       10122 | 1598.27 |
+|       10126 | 1623.71 |
+|       10127 | 1601.39 |
+|       10142 | 1570.77 |
+|       10159 | 1687.00 |
+|       10165 | 1794.94 |
+|       10181 | 1760.39 |
+|       10185 | 1605.19 |
+|       10192 | 1541.08 |
+|       10204 | 1619.73 |
+|       10207 | 1560.08 |
+|       10212 | 1541.83 |
+|       10266 | 1556.31 |
+|       10280 | 1518.10 |
+|       10287 | 1801.52 |
+|       10306 | 1612.26 |
+|       10310 | 1656.26 |
+|       10314 | 1549.34 |
+|       10321 | 1535.56 |
+|       10360 | 1524.68 |
++-------------+---------+
+21 rows in set (0.02 sec)
+
+mysql> select customernumber, sum(amount) total from payments group by customernumber;
+
+mysql> select officecode, count(employeenumber) empcount from employees group by officecode ;
++------------+----------+
+| officecode | empcount |
++------------+----------+
+| 1          |        6 |
+| 2          |        2 |
+| 3          |        2 |
+| 4          |        5 |
+| 5          |        2 |
+| 6          |        4 |
+| 7          |        2 |
++------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> select officecode, count(employeenumber) empcount from employees group by officecode having empcount > 3;
++------------+----------+
+| officecode | empcount |
++------------+----------+
+| 1          |        6 |
+| 4          |        5 |
+| 6          |        4 |
++------------+----------+
+3 rows in set (0.02 sec)
+
+mysql> select customernumber, checknumber, amount from payments where amount =(select max(amount) from payments);
++----------------+-------------+-----------+
+| customernumber | checknumber | amount    |
++----------------+-------------+-----------+
+|            141 | JE105477    | 120166.58 |
++----------------+-------------+-----------+
+1 row in set (0.02 sec)
+
+mysql> select customernumber, checknumber, amount from payments where amount > (select avg(amount) from payments);

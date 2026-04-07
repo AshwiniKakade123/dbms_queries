@@ -1,0 +1,99 @@
+mysql>select * from classicmodels;
+mysql> select field('A', 'g', 'D', 'b', 'a', 'r');
++-------------------------------------+
+| field('A', 'g', 'D', 'b', 'a', 'r') |
++-------------------------------------+
+|                                   4 |
++-------------------------------------+
+1 row in set (0.02 sec)
+
+mysql> select field('g', 'g', 'D', 'b', 'a', 'r');
++-------------------------------------+
+| field('g', 'g', 'D', 'b', 'a', 'r') |
++-------------------------------------+
+|                                   1 |
++-------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> desc orders;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| orderNumber    | int         | NO   | PRI | NULL    |       |
+| orderDate      | date        | NO   |     | NULL    |       |
+| requiredDate   | date        | NO   |     | NULL    |       |
+| shippedDate    | date        | YES  |     | NULL    |       |
+| status         | varchar(15) | NO   |     | NULL    |       |
+| comments       | text        | YES  |     | NULL    |       |
+| customerNumber | int         | NO   | MUL | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> select status from orders;
++------------+
+| status     |
++------------+
+| Shipped    |  
+| On Hold    |
+| Shipped    |
+| Shipped    |
+| Shipped    |
+| Shipped    |
+| Shipped    |
+| Shipped    |
+| On Hold    |
+| Disputed   |
+| Shipped    |
+| Disputed   |
+| Shipped    |
+| Shipped    |
+| In Process |
+| In Process |
++------------+
+326 rows in set (0.00 sec)
+
+mysql> select distinct(status) from orders;
++------------+
+| status     |
++------------+
+| Shipped    |
+| Resolved   |
+| Cancelled  |
+| On Hold    |
+| Disputed   |
+| In Process |
++------------+
+6 rows in set (0.02 sec)
+
+mysql> desc orders;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| orderNumber    | int         | NO   | PRI | NULL    |       |
+| orderDate      | date        | NO   |     | NULL    |       |
+| requiredDate   | date        | NO   |     | NULL    |       |
+| shippedDate    | date        | YES  |     | NULL    |       |
+| status         | varchar(15) | NO   |     | NULL    |       |
+| comments       | text        | YES  |     | NULL    |       |
+| customerNumber | int         | NO   | MUL | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+mysql> select orderNumber, status from orders order by field(status, 'In Process', 'Disputed', 'On Hold', 'Cancelled', 'Resolved', 'Shipped');
++-------------+------------+
+| orderNumber | status     |
++-------------+------------+
+|       10420 | In Process |
+|       10421 | In Process |
+|       10422 | In Process |
+|       10406 | Disputed   |
+|       10415 | Disputed   |
+|       10417 | Disputed   |
+|       10334 | On Hold    |
+|       10167 | Cancelled  |
+|       10179 | Cancelled  |
+|       10413 | Shipped    |
+|       10416 | Shipped    |
+|       10418 | Shipped    |
+|       10419 | Shipped    |
++-------------+------------+
+326 rows in set (0.00 sec)
+mysql> select orderNumber, orderLineNumber,quantityOrdered * priceEach as totalprise from orderdetails order by quantityOrdered * priceEach desc;

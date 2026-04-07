@@ -1,0 +1,226 @@
+mysql> create database constraints;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use constraints;
+Database changed
+mysql> create table department(dept_id int primary key,dept_name varchar(10));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>
+mysql> create table employee(emp_id int primary key, name varchar(10), dept_id int, foreign key(dept_id) references department(dept_id));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc employee;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| emp_id  | int         | NO   | PRI | NULL    |       |
+| name    | varchar(10) | YES  |     | NULL    |       |
+| dept_id | int         | YES  | MUL | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.03 sec)
+
+mysql> desc department;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(10) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+
+
+************************Auto_Increment**************************
+
+
+
+mysql> create table autotest(id  int primary key auto_increment, name varchar(20));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc autotest;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int         | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(20) | YES  |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> insert into autotest(name) values('ram');
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into autotest(name) values('sham'),('karan'),('ashwini');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from autotest;
++----+---------+
+| id | name    |
++----+---------+
+|  1 | ram     |
+|  2 | sham    |
+|  3 | karan   |
+|  4 | ashwini |
++----+---------+
+4 rows in set (0.00 sec)
+
+
+mysql> insert into autotest(id,name) values(100,'krishna');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into autotest(name) values('keshav');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from autotest;
++-----+---------+
+| id  | name    |
++-----+---------+
+|   1 | ram     |
+|   2 | sham    |
+|   3 | karan   |
+|   4 | ashwini |
+| 100 | krishna |
+| 101 | keshav  |
++-----+---------+
+6 rows in set (0.02 sec)
+
+mysql> insert into autotest(name) values('keshav'),('kishna'),('mohan');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from autotest;S
++-----+---------+
+| id  | name    |
++-----+---------+
+|   1 | ram     |
+|   2 | sham    |
+|   3 | karan   |
+|   4 | ashwini |
+| 100 | krishna |
+| 101 | keshav  |
+| 102 | keshav  |
+| 103 | kishna  |
+| 104 | mohan   |
++-----+---------+
+9 rows in set (0.00 sec)
+
+**********************************DDL Commands*************************************
+
+mysql> create database ddlcommands;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use ddlcommands;
+Database changed
+mysql> create table vehicle(id int, year int, make varchar(10));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> drop table vehicle;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table vehicle(id int, year int, make varchar(10), primary key(id));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc vehicle;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | NO   | PRI | NULL    |       |
+| year  | int         | YES  |     | NULL    |       |
+| make  | varchar(10) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter  table vehicle add color varchar(10);
+
+mysql> desc vehicle;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | NO   | PRI | NULL    |       |
+| year  | int         | YES  |     | NULL    |       |
+| make  | varchar(10) | YES  |     | NULL    |       |
+| color | varchar(10) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter  table vehicle add decription varchar(10),add note varchar(10);
+
+mysql> desc vehicle;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id         | int         | NO   | PRI | NULL    |       |
+| year       | int         | YES  |     | NULL    |       |
+| make       | varchar(10) | YES  |     | NULL    |       |
+| color      | varchar(10) | YES  |     | NULL    |       |
+| decription | varchar(10) | YES  |     | NULL    |       |
+| note       | varchar(10) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> alter  table vehicle change column color veh_color varchar(10);
+
+mysql> desc vehicle;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id         | int         | NO   | PRI | NULL    |       |
+| year       | int         | YES  |     | NULL    |       |
+| make       | varchar(10) | YES  |     | NULL    |       |
+| veh_color  | varchar(10) | YES  |     | NULL    |       |
+| decription | varchar(10) | YES  |     | NULL    |       |
+| note       | varchar(10) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> alter  table vehicle add price decimal(10,2) after make ;
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| id         | int           | NO   | PRI | NULL    |       |
+| year       | int           | YES  |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
+| note       | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> alter  table vehicle modify year smallint not null;
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| id         | int           | NO   | PRI | NULL    |       |
+| year       | smallint      | NO   |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
+| note       | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> alter  table vehicle modify year smallint not null, modify veh_color varchar(10) not null after make;
+
+mysql> desc vehicle;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| id         | int           | NO   | PRI | NULL    |       |
+| year       | smallint      | NO   |     | NULL    |       |
+| make       | varchar(10)   | YES  |     | NULL    |       |
+| veh_color  | varchar(10)   | NO   |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| decription | varchar(10)   | YES  |     | NULL    |       |
+| note       | varchar(10)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,247 @@
+mysql> create database TCL;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> use tcl;
+Database changed
+mysql> create table testtcl(id int primary key auto_increment, status varchar(20) not null, longtime timestamp default current_timestamp);
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> desc testtcl;
++----------+-------------+------+-----+-------------------+-------------------+
+| Field    | Type        | Null | Key | Default           | Extra             |
++----------+-------------+------+-----+-------------------+-------------------+
+| id       | int         | NO   | PRI | NULL              | auto_increment    |
+| status   | varchar(20) | NO   |     | NULL              |                   |
+| longtime | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++----------+-------------+------+-----+-------------------+-------------------+
+3 rows in set (0.01 sec)
+
+mysql> insert into testtcl(status) values('in progress'),('in process');
+Query OK, 2 rows affected (0.04 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from testtcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  1 | in progress | 2026-02-11 22:52:38 |
+|  2 | in process  | 2026-02-11 22:52:38 |
++----+-------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> set autocommet = off;
+ERROR 1193 (HY000): Unknown system variable 'autocommet'
+mysql> set autocommit = off;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> set autocommit = 0;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> set autocommit = on;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> set autocommit = 1;
+Query OK, 0 rows affected (0.00 sec)
+
+
+mysql> create table sampletcl(id int primary key auto_increment, status varchar(20) not null, longtime timestamp default current_timestamp);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into sampletcl(status) values('completed'),('about completed');
+Query OK, 2 rows affected (0.03 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from sampletcl;
++----+-----------------+---------------------+
+| id | status          | longtime            |
++----+-----------------+---------------------+
+|  1 | completed       | 2026-02-11 23:04:22 |
+|  2 | about completed | 2026-02-11 23:04:22 |
++----+-----------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> set autocommit = off;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table demotcl(id int primary key auto_increment, status varchar(20) not null, longtime timestamp default current_timestamp);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into demotcl(status) values('completed'),('about completed');
+Query OK, 2 rows affected (0.03 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+close-------CMD
+
+mysql> use tcl;
+Database changed
+mysql> select *  from testtcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  1 | in progress | 2026-02-11 22:52:38 |
+|  2 | in process  | 2026-02-11 22:52:38 |
++----+-------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> select *  from sampletcl;
++----+-----------------+---------------------+
+| id | status          | longtime            |
++----+-----------------+---------------------+
+|  1 | completed       | 2026-02-11 23:04:22 |
+|  2 | about completed | 2026-02-11 23:04:22 |
++----+-----------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> select *  from demotcl;
+Empty set (0.00 sec)
+
+mysql> desc demotcl;
++----------+-------------+------+-----+-------------------+-------------------+
+| Field    | Type        | Null | Key | Default           | Extra             |
++----------+-------------+------+-----+-------------------+-------------------+
+| id       | int         | NO   | PRI | NULL              | auto_increment    |
+| status   | varchar(20) | NO   |     | NULL              |                   |
+| longtime | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++----------+-------------+------+-----+-------------------+-------------------+
+3 rows in set (0.04 sec)
+
+mysql> set autocommit = off;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into demotcl(status) values('in process'),('in progress'),('completed');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select *  from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
++----+-------------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.01 sec)
+
+close--------CMD
+
+mysql> use tcl;
+Database changed
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
++----+-------------+---------------------+
+3 rows in set (0.03 sec)
+
+mysql> insert into demotcl(status) values('in transit'),('delivered');
+Query OK, 2 rows affected (0.04 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+close--------CMD
+
+mysql> use tcl;
+Database changed
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
++----+-------------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> set autocommit = off;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into demotcl(status) values('shipped'),('out of delivery');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from demotcl;
++----+-----------------+---------------------+
+| id | status          | longtime            |
++----+-----------------+---------------------+
+|  3 | in process      | 2026-02-12 16:08:38 |
+|  4 | in progress     | 2026-02-12 16:08:38 |
+|  5 | completed       | 2026-02-12 16:09:09 |
+|  6 | in transit      | 2026-02-12 16:40:21 |
+|  7 | delivered       | 2026-02-12 16:40:21 |
+|  8 | shipped         | 2026-02-12 16:50:02 |
+|  9 | out of delivery | 2026-02-12 16:50:02 |
++----+-----------------+---------------------+
+7 rows in set (0.00 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.02 sec)
+
+close-----CMD
+
+mysql> use tcl;
+Database changed
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
++----+-------------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> set autocommit = 0;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> insert into demotcl(status) values('ordered');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+close -----CMD/ set commit= on;
+
+mysql> use tcl;
+Database changed
+mysql> select * from demotcl;
++----+-------------+---------------------+
+| id | status      | longtime            |
++----+-------------+---------------------+
+|  3 | in process  | 2026-02-12 16:08:38 |
+|  4 | in progress | 2026-02-12 16:08:38 |
+|  5 | completed   | 2026-02-12 16:09:09 |
+|  6 | in transit  | 2026-02-12 16:40:21 |
+|  7 | delivered   | 2026-02-12 16:40:21 |
+| 10 | ordered     | 2026-02-12 17:00:48 |
++----+-------------+---------------------+
+6 rows in set (0.00 sec)
+
+

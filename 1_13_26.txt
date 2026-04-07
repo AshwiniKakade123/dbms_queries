@@ -1,0 +1,236 @@
+mysql> use student
+Database changed
+mysql> create table imagetest(title varchar(20), profile_pic longblob);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> select @@secure_file_priv;
++------------------------------------------------+
+| @@secure_file_priv                             |
++------------------------------------------------+
+| C:\ProgramData\MySQL\MySQL Server 8.0\Uploads\ |
++------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> insert into imagetest(title, profile_pic) values('God',load_file('C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/ram_ji.png'));
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from imagetest;
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+mysql> create table product(id int auto_increment primary key, name varchar(20), price decimal(10,2), detailes json);
+Query OK, 0 rows affected (0.04 sec)
+
+sert into product(name, price, detailes) values('T-shirt',200.00,'{"sizes":["s", "m", "l", "xl"],"colors":["white", "blue", "black", "red"]}');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from product;
++----+---------+--------+-------------------------------------------------------------------------------+
+| id | name    | price  | detailes                                                                      |
++----+---------+--------+-------------------------------------------------------------------------------+
+|  1 | T-shirt | 200.00 | {"sizes": ["s", "m", "l", "xl"], "colors": ["white", "blue", "black", "red"]} |
++----+---------+--------+-------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+mysql> select json_keys(detailes) from product;
++---------------------+
+| json_keys(detailes) |
++---------------------+
+| ["sizes", "colors"] |
++---------------------+
+1 row in set (0.02 sec)
+
+mysql> select json_extract(detailes, "$.colors") from product;
++------------------------------------+
+| json_extract(detailes, "$.colors") |
++------------------------------------+
+| ["white", "blue", "black", "red"]  |
++------------------------------------+
+1 row in set (0.02 sec)
+
+mysql> select json_extract(detailes, "$.colors[2]") from product;
++---------------------------------------+
+| json_extract(detailes, "$.colors[2]") |
++---------------------------------------+
+| "black"                               |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select json_extract(detailes, "$.size[0]") from product;
++-------------------------------------+
+| json_extract(detailes, "$.size[0]") |
++-------------------------------------+
+| NULL                                |
++-------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select json_extract(detailes, "$.size") from product;
++----------------------------------+
+| json_extract(detailes, "$.size") |
++----------------------------------+
+| NULL                             |
++----------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select json_pretty(detailes) from product;
++-----------------------------------------------------------------------------------------------------------------------------+
+| json_pretty(detailes)                                                                                                       |
++-----------------------------------------------------------------------------------------------------------------------------+
+| {
+  "sizes": [
+    "s",
+    "m",
+    "l",
+    "xl"
+  ],
+  "colors": [
+    "white",
+    "blue",
+    "black",
+    "red"
+  ]
+} |
++-----------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> select json_pretty(detailes) prettydata from product;
++-----------------------------------------------------------------------------------------------------------------------------+
+| prettydata                                                                                                                  |
++-----------------------------------------------------------------------------------------------------------------------------+
+| {
+  "sizes": [
+    "s",
+    "m",
+    "l",
+    "xl"
+  ],
+  "colors": [
+    "white",
+    "blue",
+    "black",
+    "red"
+  ]
+} |
++-----------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_student |
++-------------------+
+| chartest          |
+| datatypedemo      |
+| date              |
+| datetimedemo      |
+| days              |
+| demostamp         |
+| department        |
+| detailes          |
+| employee          |
+| human             |
+| imagetest         |
+| person            |
+| product           |
+| textdemo          |
+| time              |
++-------------------+
+15 rows in set (0.04 sec)
+
+mysql> select * from person;
++------+---------+-------+----------+
+| P_Id | P_Name  | P_Age | P_City   |
++------+---------+-------+----------+
+|    1 | Ashwini |    22 | A_Nagar  |
+|    2 | Karan   |    22 | Satara   |
+|    3 | Ram     |    23 | Aayodhya |
+|    4 | Sita    |    23 | Aayodya  |
+|    5 | Keshav  |    22 | Pune     |
+|    6 | Neha    |    27 | Latur    |
+|    7 | Nikita  |    21 | Nashik   |
+|    8 | Arun    |    27 | Satara   |
+|    9 | Soham   |    55 | Pune     |
+|   10 | Arush   |    21 | A_Nagar  |
++------+---------+-------+----------+
+10 rows in set (0.00 sec)
+
+mysql> select json_array(p_id, p_name, p_age, p_city) from person;
++-----------------------------------------+
+| json_array(p_id, p_name, p_age, p_city) |
++-----------------------------------------+
+| [1, "Ashwini", 22, "A_Nagar"]           |
+| [2, "Karan", 22, "Satara"]              |
+| [3, "Ram", 23, "Aayodhya"]              |
+| [4, "Sita", 23, "Aayodya"]              |
+| [5, "Keshav", 22, "Pune"]               |
+| [6, "Neha", 27, "Latur"]                |
+| [7, "Nikita", 21, "Nashik"]             |
+| [8, "Arun", 27, "Satara"]               |
+| [9, "Soham", 55, "Pune"]                |
+| [10, "Arush", 21, "A_Nagar"]            |
++-----------------------------------------+
+10 rows in set (0.02 sec)
+
+mysql> select json_pretty(json_array(p_id, p_name, p_age, p_city)) from person;
++------------------------------------------------------+
+| json_pretty(json_array(p_id, p_name, p_age, p_city)) |
++------------------------------------------------------+
+| [
+  1,
+  "Ashwini",
+  22,
+  "A_Nagar"
+]              |
+| [
+  2,
+  "Karan",
+  22,
+  "Satara"
+]                 |
+| [
+  3,
+  "Ram",
+  23,
+  "Aayodhya"
+]                 |
+| [
+  4,
+  "Sita",
+  23,
+  "Aayodya"
+]                 |
+| [
+  5,
+  "Keshav",
+  22,
+  "Pune"
+]                  |
+| [
+  6,
+  "Neha",
+  27,
+  "Latur"
+]                   |
+| [
+  7,
+  "Nikita",
+  21,
+  "Nashik"
+]                |
+| [
+  8,
+  "Arun",
+  27,
+  "Satara"
+]                  |
+| [
+  9,
+  "Soham",
+  55,
+  "Pune"
+]                   |
+| [
+  10,
+  "Arush",
+  21,
+  "A_Nagar"
+]               |
++------------------------------------------------------+
+10 rows in set (0.00 sec)

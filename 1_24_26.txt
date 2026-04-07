@@ -1,0 +1,230 @@
+mysql> use classicmodels;
+Database changed
+
+mysql> desc products;
++--------------------+---------------+------+-----+---------+-------+
+| Field              | Type          | Null | Key | Default | Extra |
++--------------------+---------------+------+-----+---------+-------+
+| productCode        | varchar(15)   | NO   | PRI | NULL    |       |
+| productName        | varchar(70)   | NO   |     | NULL    |       |
+| productLine        | varchar(50)   | NO   | MUL | NULL    |       |
+| productScale       | varchar(10)   | NO   |     | NULL    |       |
+| productVendor      | varchar(50)   | NO   |     | NULL    |       |
+| productDescription | text          | NO   |     | NULL    |       |
+| quantityInStock    | smallint      | NO   |     | NULL    |       |
+| buyPrice           | decimal(10,2) | NO   |     | NULL    |       |
+| MSRP               | decimal(10,2) | NO   |     | NULL    |       |
++--------------------+---------------+------+-----+---------+-------+
+9 rows in set (0.01 sec)
+
+mysql> select max(buyprice) from products;
++---------------+
+| max(buyprice) |
++---------------+
+|        103.42 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select max(buyprice) from products where buyprice > (select max(buyprice) from products);
++---------------+
+| max(buyprice) |
++---------------+
+|          NULL |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select max(buyprice) from products where buyprice < (select max(buyprice) from products);
++---------------+
+| max(buyprice) |
++---------------+
+|        101.51 |
++---------------+
+1 row in set (0.00 sec)
+
+
+mysql> select max(buyprice) from products where buyprice < (select max(buyprice) from products where buyprice < (select max(buyprice) from products));
++---------------+
+| max(buyprice) |
++---------------+
+|         98.58 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select productname, buyprice from products where buyprice = (select min(buyprice) from products);
++-------------------------------------+----------+
+| productname                         | buyprice |
++-------------------------------------+----------+
+| 1958 Chevy Corvette Limited Edition |    15.91 |
++-------------------------------------+----------+
+1 row in set (0.00 sec)
+
+
+mysql> select customernumber, customername from customers where customernumber in (select customernumber from payments);
++----------------+------------------------------------+
+| customernumber | customername                       |
++----------------+------------------------------------+
+|            103 | Atelier graphique                  |
+|            473 | Frau da Collezione                 |
+|            475 | West Coast Collectables Co.        |
+|            484 | Iberia Gift Imports, Corp.         |
+|            486 | Motor Mint Distributors Inc.       |
+|            487 | Signal Collectibles Ltd.           |
+|            489 | Double Decker Gift Stores, Ltd     |
+|            495 | Diecast Collectables               |
+|            496 | Kelly's Gift Shop                  |
++----------------+------------------------------------+
+98 rows in set (0.03 sec)
+ysql> select customernumber, customername from customers where customernumber not in (select customernumber from payments);
++----------------+--------------------------------+
+| customernumber | customername                   |
++----------------+--------------------------------+
+|            125 | Havel & Zbyszek Co             |
+|            168 | American Souvenirs Inc         |
+|            169 | Porto Imports Co.              |
+|            206 | Asian Shopping Network, Co     |
+|            223 | Natürlich Autos                |
+|            237 | ANG Resellers                  |
+|            247 | Messner Shopping Network       |
+|            273 | Franken Gifts, Co              |
+|            293 | BG&E Collectables              |
+|            303 | Schuyler Imports               |
+|            307 | Der Hund Imports               |
+|            335 | Cramer Spezialitäten, Ltd      |
+|            348 | Asian Treasures, Inc.          |
+|            356 | SAR Distributors, Co           |
+|            361 | Kommission Auto                |
+|            369 | Lisboa Souveniers, Inc         |
+|            376 | Precious Collectables          |
+|            409 | Stuttgart Collectable Exchange |
+|            443 | Feuer Online Stores, Inc       |
+|            459 | Warburg Exchange               |
+|            465 | Anton Designs, Ltd.            |
+|            477 | Mit Vergnügen & Co.            |
+|            480 | Kremlin Collectables, Co.      |
+|            481 | Raanan Stores, Inc             |
++----------------+--------------------------------+
+24 rows in set (0.00 sec)
+
+mysql> select customernumber,amount from payments where amount = (select max(amount) from payments);
++----------------+-----------+
+| customernumber | amount    |
++----------------+-----------+
+|            141 | 120166.58 |
++----------------+-----------+
+
+mysql> use classicmodels;
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_classicmodels |
++-------------------------+
+| customers               |
+| employees               |
+| offices                 |
+| orderdetails            |
+| orders                  |
+| payments                |
+| productlines            |
+| products                |
++-------------------------+
+8 rows in set (0.03 sec)
+
+mysql> desc employees;
++----------------+--------------+------+-----+---------+-------+
+| Field          | Type         | Null | Key | Default | Extra |
++----------------+--------------+------+-----+---------+-------+
+| employeeNumber | int          | NO   | PRI | NULL    |       |
+| lastName       | varchar(50)  | NO   |     | NULL    |       |
+| firstName      | varchar(50)  | NO   |     | NULL    |       |
+| extension      | varchar(10)  | NO   |     | NULL    |       |
+| email          | varchar(100) | NO   |     | NULL    |       |
+| officeCode     | varchar(10)  | NO   | MUL | NULL    |       |
+| reportsTo      | int          | YES  | MUL | NULL    |       |
+| jobTitle       | varchar(50)  | NO   |     | NULL    |       |
++----------------+--------------+------+-----+---------+-------+
+8 rows in set (0.06 sec)
+
+mysql> select min(employeenumber) from employees;
++---------------------+
+| min(employeenumber) |
++---------------------+
+|                1002 |
++---------------------+
+1 row in set (0.04 sec)
+
+mysql> select max(employeenumber) from employees;
++---------------------+
+| max(employeenumber) |
++---------------------+
+|                1702 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employees;
++----------------+-----------+-----------+-----------+---------------------------------+------------+-----------+----------------------+
+| employeeNumber | lastName  | firstName | extension | email                           | officeCode | reportsTo | jobTitle             |
++----------------+-----------+-----------+-----------+---------------------------------+------------+-----------+----------------------+
+|           1002 | Murphy    | Diane     | x5800     | dmurphy@classicmodelcars.com    | 1          |      NULL | President            |
+|           1056 | Patterson | Mary      | x4611     | mpatterso@classicmodelcars.com  | 1          |      1002 | VP Sales             |
+|           1076 | Firrelli  | Jeff      | x9273     | jfirrelli@classicmodelcars.com  | 1          |      1002 | VP Marketing         |
+|           1088 | Patterson | William   | x4871     | wpatterson@classicmodelcars.com | 6          |      1056 | Sales Manager (APAC) |
+|           1102 | Bondur    | Gerard    | x5408     | gbondur@classicmodelcars.com    | 4          |      1056 | Sale Manager (EMEA)  |
+|           1143 | Bow       | Anthony   | x5428     | abow@classicmodelcars.com       | 1          |      1056 | Sales Manager (NA)   |
+|           1165 | Jennings  | Leslie    | x3291     | ljennings@classicmodelcars.com  | 1          |      1143 | Sales Rep            |
+|           1166 | Thompson  | Leslie    | x4065     | lthompson@classicmodelcars.com  | 1          |      1143 | Sales Rep            |
+|           1188 | Firrelli  | Julie     | x2173     | jfirrelli@classicmodelcars.com  | 2          |      1143 | Sales Rep            |
+|           1216 | Patterson | Steve     | x4334     | spatterson@classicmodelcars.com | 2          |      1143 | Sales Rep            |
+|           1286 | Tseng     | Foon Yue  | x2248     | ftseng@classicmodelcars.com     | 3          |      1143 | Sales Rep            |
+|           1323 | Vanauf    | George    | x4102     | gvanauf@classicmodelcars.com    | 3          |      1143 | Sales Rep            |
+|           1337 | Bondur    | Loui      | x6493     | lbondur@classicmodelcars.com    | 4          |      1102 | Sales Rep            |
+|           1370 | Hernandez | Gerard    | x2028     | ghernande@classicmodelcars.com  | 4          |      1102 | Sales Rep            |
+|           1401 | Castillo  | Pamela    | x2759     | pcastillo@classicmodelcars.com  | 4          |      1102 | Sales Rep            |
+|           1501 | Bott      | Larry     | x2311     | lbott@classicmodelcars.com      | 7          |      1102 | Sales Rep            |
+|           1504 | Jones     | Barry     | x102      | bjones@classicmodelcars.com     | 7          |      1102 | Sales Rep            |
+|           1611 | Fixter    | Andy      | x101      | afixter@classicmodelcars.com    | 6          |      1088 | Sales Rep            |
+|           1612 | Marsh     | Peter     | x102      | pmarsh@classicmodelcars.com     | 6          |      1088 | Sales Rep            |
+|           1619 | King      | Tom       | x103      | tking@classicmodelcars.com      | 6          |      1088 | Sales Rep            |
+|           1621 | Nishi     | Mami      | x101      | mnishi@classicmodelcars.com     | 5          |      1056 | Sales Rep            |
+|           1625 | Kato      | Yoshimi   | x102      | ykato@classicmodelcars.com      | 5          |      1621 | Sales Rep            |
+|           1702 | Gerard    | Martin    | x2312     | mgerard@classicmodelcars.com    | 4          |      1102 | Sales Rep            |
++----------------+-----------+-----------+-----------+---------------------------------+------------+-----------+----------------------+
+23 rows in set (0.00 sec)
+
+mysql> select max(employeenumber) from employees where employeenumber < (select max(employeenumber) from employees);
++---------------------+
+| max(employeenumber) |
++---------------------+
+|                1625 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select max(employeenumber) from employees where employeenumber < (select max(employeenumber) from employees where employeenumber < (select max(employeenumber) from employees));
++---------------------+
+| max(employeenumber) |
++---------------------+
+|                1621 |
++---------------------+
+1 row in set (0.00 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

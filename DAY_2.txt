@@ -1,0 +1,42 @@
+mysql>create database student;
+mysql>show databases;
+mysql>use student;
+**create tables**
+1] person
+2]  DatatypeDemo
+mysql> create table DatatypeDemo(Id int,Name varchar(10),City char(10),DOB date,S_Time time,Mac_Address binary(3),Salary decimal(10,3),Gender enum('Male', 'Female', 'Other'));
+mysql> desc table datatypedemo;
++----+-------------+--------------+------------+------+---------------+------+---------+------+------+----------+-------+
+| id | select_type | table        | partitions | type | possible_keys | key  | key_len | ref  | rows | filtered | Extra |
++----+-------------+--------------+------------+------+---------------+------+---------+------+------+----------+-------+
+|  1 | SIMPLE      | datatypedemo | NULL       | ALL  | NULL          | NULL | NULL    | NULL |    1 |   100.00 | NULL  |
++----+-------------+--------------+------------+------+---------------+------+---------+------+------+----------+-------+
+
+mysql> desc datatypedemo;
++-------------+-------------------------------+------+-----+---------+-------+
+| Field       | Type                          | Null | Key | Default | Extra |
++-------------+-------------------------------+------+-----+---------+-------+
+| Id          | int                           | YES  |     | NULL    |       |
+| Name        | varchar(10)                   | YES  |     | NULL    |       |
+| City        | char(10)                      | YES  |     | NULL    |       |
+| DOB         | date                          | YES  |     | NULL    |       |
+| S_Time      | time                          | YES  |     | NULL    |       |
+| Mac_Address | binary(3)                     | YES  |     | NULL    |       |
+| Salary      | decimal(10,3)                 | YES  |     | NULL    |       |
+| Gender      | enum('Male','Female','Other') | YES  |     | NULL    |       |
++-------------+-------------------------------+------+-----+---------+-------+
+
+mysql> insert into datatypedemo values(101,'Ashwini','Pune','2004-11-06','04:30:00',0x400ae,1243.123,'Female');
+mysql> select * from datatypedemo;
++------+---------+------+------------+----------+--------------------------+----------+--------+
+| Id   | Name    | City | DOB        | S_Time   | Mac_Address              | Salary   | Gender |
++------+---------+------+------------+----------+--------------------------+----------+--------+
+|  101 | Ashwini | Pune | 2004-11-06 | 04:30:00 | 0x0400AE                 | 1243.123 | Female |
++------+---------+------+------------+----------+--------------------------+----------+--------+
+mysql>show tables;
++-------------------+
+| Tables_in_student |
++-------------------+
+| datatypedemo      |        |
+| person            |
++-------------------+

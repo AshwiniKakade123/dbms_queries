@@ -1,0 +1,77 @@
+mysql> use classicmodels;
+Database changed
+mysql> delimiter //
+mysql> create function addition (num1 int, num2 int, num3 int) returns int
+    -> deterministic
+    -> begin
+    -> declare result int default 0;
+    -> set result = num1 + num2 + num3;
+    -> return result;
+    -> end//
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select addition(10, 20, 30)//
++----------------------+
+| addition(10, 20, 30) |
++----------------------+
+|                   60 |
++----------------------+
+1 row in set (0.03 sec)
+mysql> create function square(num1 int) returns int
+    -> deterministic
+    -> begin
+    -> declare result int default 0;
+    -> set result = num1 * num1;
+    -> return result;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select square(5)//
++-----------+
+| square(5) |
++-----------+
+|        25 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> create function total_payment(num1 int) returns decimal(10, 2)
+    -> deterministic
+    -> begin
+    -> declare total_amt decimal(10, 2);
+    -> select  sum(amount) into total_amt from payments where customernumber = num1;
+    -> return total_amt;
+    -> end//
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select customernumber from payments;//
+
+mysql> select total_payment(489);
+    -> //
++--------------------+
+| total_payment(489) |
++--------------------+
+|           29586.15 |
++--------------------+
+1 row in set (0.03 sec)
+
+mysql> create function craditstatus(cusnum int) returns varchar(20)
+    -> deterministic
+    -> begin
+    -> declare credit decimal(10, 2);
+    -> select creditlimit into credit from customers where customernumber = cusnum;
+    -> if credit >= 50000
+    -> then
+    -> return 'High credit';
+    -> else
+    -> return 'Low credit';
+    -> end if;
+    -> end//
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select craditstatus(500000);//
++----------------------+
+| craditstatus(500000) |
++----------------------+
+| Low credit           |
++----------------------+
+1 row in set (0.03 sec)
